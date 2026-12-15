@@ -1,0 +1,615 @@
+%!TEX program = pdflatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Literary CV tailored for: M.F.A. in Creative Writing (Distance Education),
+%   UBC School of Creative Writing, The University of British Columbia
+%   (applications Oct 15, 2026 -- Jan 5, 2027; program starts July 1, 2027)
+%
+% Requirements are from UBC's "M.F.A. in Creative Writing: Application
+% Guidelines for the Application Period: Oct 15, 2026 - Jan 5, 2027" (PDF,
+% latest version October 2025):
+%   - p. 8: the literary CV "should list any past education, publications,
+%     awards/scholarships, involvement in literary community, and any
+%     relevant experiences".
+%   - pp. 7-8: it is one of three separate uploads (Word, PDF or RTF, up to
+%     10MB), with file names made of last and first name, e.g.
+%     verne_jules_cv.doc.
+%   - p. 8 (portfolio advice, followed here too): number every page and put
+%     the last name in the footer.
+%   - Referees are entered in UBC's online application system, so no
+%     references are listed here.
+% Section order is writer-first: publications (nature writing first), then
+% education, awards & scholarships and languages on page 1; experience,
+% grouped by theme, on page 2. A commented-out placeholder for literary
+% community involvement sits just before Experience, keeping UBC's order.
+%
+% Build:  pdflatex -jobname=rego_sonia_cv writing.tex
+%   Run it twice (for the "Page x of y" footer). It writes rego_sonia_cv.pdf,
+%   the file name UBC's naming rule asks for. An editor or Overleaf names the
+%   PDF writing.pdf (or output.pdf): rename it before uploading.
+%
+% Every fact comes from sustainability.tex or resume/*.tex, except the volume
+% and issue of the Antibiotics paper, read from its DOI. EarthDance Farms
+% (resume/growing_experience.tex) and the OmVed kitchen-garden line
+% (resume/employment.tex) are live lines that sustainability.tex had dropped.
+% Lines marked "% CONFIRM" need a check by Sonia before submitting.
+%
+% Started as a copy of sustainability.tex. This file is self-contained and
+% compiles with pdfLaTeX on TeX Live 2026. It does not use awesome-cv.cls,
+% fontawesome.sty or fonts/, which require XeLaTeX. It keeps the Awesome-CV
+% look (Roboto header, Source Sans body, emerald accent) and the same entry
+% macros (\cvsection, \cventry, \cvshortentry, \cved, \cvitems, \cvskill), so
+% content can be copied to and from resume/*.tex. Added here: \cvsubsection
+% (a group label with an optional note on the right), \cvwork (one line per
+% creative publication, with a small link icon) and an optional line count
+% for \cvsection. \cventry and \cvshortentry now place their page marks so
+% that the "(continued)" header appears only on a page that starts mid-entry.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt, letterpaper]{article}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Fonts: pdfLaTeX (Type 1) versions of the Awesome-CV fonts
+\usepackage[T1]{fontenc}
+\usepackage[default, lf]{sourcesans}
+\usepackage{roboto}  % used for the header only; does not change the default font
+\usepackage{fontawesome5}
+
+%%% Layout
+\usepackage[left=1.7cm, right=1.7cm, top=1.3cm, bottom=1.6cm, headheight=12pt, headsep=6pt, footskip=0.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{accsupp}  % keeps the link icon out of text copied from the PDF
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sonia Rego - Literary CV},
+  pdfauthor={Sonia Rego},
+  pdfsubject={Application to the UBC M.F.A. in Creative Writing (Distance Education)},
+  pdflang={en-CA},
+  pdfpagemode=UseNone  % no bookmarks, so open without the bookmarks pane
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\JustifyingParindent}{0pt}
+\setlength{\RaggedRightParindent}{0pt}
+\frenchspacing  % no extra space after periods, e.g. in "et al."
+\setlength{\emergencystretch}{2em}  % re-break a ragged line rather than let it overflow
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Colors (as in awesome-cv.cls)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{awesome}{HTML}{00A388}  % awesome-emerald, as in resume.tex
+\definecolor{darktext}{HTML}{414141}
+\definecolor{text}{HTML}{333333}
+\definecolor{graytext}{HTML}{5D5D5D}
+\definecolor{lighttext}{HTML}{999999}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Styles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand*{\headerfont}{\fontfamily{Roboto-LF}\selectfont}
+\newcommand*{\lightseries}{\fontseries{l}\selectfont}
+
+\newcommand*{\headerfirstnamestyle}[1]{{\fontsize{30pt}{1em}\headerfont\fontseries{thin}\selectfont\color{graytext}#1}}
+\newcommand*{\headerlastnamestyle}[1]{{\fontsize{30pt}{1em}\headerfont\bfseries\color{text}#1}}
+\newcommand*{\headerpositionstyle}[1]{{\fontsize{9pt}{1em}\selectfont\scshape\color{awesome}#1}}
+\newcommand*{\headeraddressstyle}[1]{{\fontsize{8.5pt}{1em}\headerfont\itshape\color{lighttext}#1}}
+\newcommand*{\headersocialstyle}[1]{{\fontsize{8pt}{1em}\headerfont\color{text}#1}}
+\newcommand*{\footerstyle}[1]{{\fontsize{8pt}{1em}\selectfont\scshape\color{lighttext}#1}}
+\newcommand*{\sectionstyle}[1]{{\fontsize{15pt}{1em}\selectfont\bfseries\color{text}#1}}
+\newcommand*{\subsectionstyle}[1]{{\fontsize{11pt}{1em}\selectfont\scshape\color{text}#1}}
+
+\newcommand*{\entrytitlestyle}[1]{{\fontsize{10pt}{1em}\selectfont\bfseries\color{darktext}#1}}
+\newcommand*{\entrypositionstyle}[1]{{\fontsize{8.5pt}{1em}\selectfont\scshape\color{graytext}#1}}
+% Dates are upright and in the accent color so the timeline is easy to scan
+\newcommand*{\entrydatestyle}[1]{{\fontsize{9.5pt}{1em}\selectfont\color{awesome}#1}}
+\newcommand*{\entrylocationstyle}[1]{{\fontsize{8.5pt}{1em}\selectfont\lightseries\slshape\color{graytext}#1}}
+% Publication venues (magazine, website) are in italics
+\newcommand*{\entryvenuestyle}[1]{{\fontsize{9.5pt}{1em}\selectfont\itshape\color{graytext}#1}}
+\newcommand*{\descriptionstyle}{\fontsize{9pt}{12pt}\selectfont\lightseries\color{text}}
+
+\newcommand*{\skilltypestyle}[1]{{\fontsize{9pt}{12pt}\selectfont\bfseries\color{darktext}#1}}
+\newcommand*{\skillsetstyle}[1]{{\fontsize{9pt}{12pt}\selectfont\lightseries\color{text}#1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     CV elements (same interface as awesome-cv.cls)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colors the first three letters of a section title
+\newcommand*{\sectioncolor}[3]{{\color{awesome}#1#2#3}}
+
+% Usage: \cvsection[<lines>]{<section-title>}
+% The heading moves to the next page unless <lines> lines (default 5) fit
+% under it; a one-line section such as Languages needs fewer.
+\newcommand{\cvsection}[2][5]{%
+  \par\addvspace{3ex plus 1ex}%
+  \needspace{#1\baselineskip}%
+  \noindent\sectionstyle{\sectioncolor#2}\hspace{0.8ex}%
+  {\color{graytext}\leaders\hrule height 0.9pt\hfill\kern0pt}%
+  \par\nobreak\addvspace{1.2ex}%
+}
+
+% Usage: \cvsubsection[<note>]{<subsection-title>}
+% A label within a section (e.g. a genre or a theme); the optional note (e.g.
+% a key to symbols) is set on the right of the same line. It has no break
+% point after it, so it always stays with the entry that follows.
+\newcommand{\cvsubsection}[2][]{%
+  \par\addvspace{2.6ex plus 0.8ex}%
+  \noindent\subsectionstyle{#2}\hfill\entrylocationstyle{#1}\par\nobreak
+  \addvspace{0.2ex}%
+}
+
+% Marks the entry in progress, so a page that starts mid-entry gets a
+% "(continued)" line in its header (see Footer below)
+\NewMarkClass{cventry}
+
+% Keeps an entry's closing mark on the page of its last line: without it, a
+% page could break after the bullet list but before the closing mark, and
+% the next page would wrongly say "(continued)"
+\newcommand*{\cvnoendbreak}{\csname @endparpenalty\endcsname=10000\relax}
+
+% Usage: \cventry{<position>}{<title>}{<location>}{<date>}{<description>}
+% The date is on the first line, right-aligned, so employment dates line up.
+% Long entries may break between bullets; the heading lines never separate.
+\newcommand{\cventry}[5]{%
+  \par\addvspace{2.2ex plus 0.8ex}%
+  \InsertMark{cventry}{#2\cvsep #1}\nobreak
+  \noindent\entrytitlestyle{#2}\hfill\entrydatestyle{#4}\par\nobreak
+  \vspace{0.3ex}%
+  \noindent\entrypositionstyle{#1}\hfill\entrylocationstyle{#3}\par\nobreak
+  {\cvnoendbreak #5\par}%
+  \InsertMark{cventry}{}%
+}
+
+% Usage: \cvshortentry{<position>}{<title>}{<location>}{<date>}{<description>}
+% Same as \cventry with the organization and location on the title line
+% (the location may be left empty, as in \cved)
+\newcommand{\cvshortentry}[5]{%
+  \par\addvspace{1.8ex plus 0.6ex}%
+  \InsertMark{cventry}{#2\cvsep #1}\nobreak
+  \noindent\entrytitlestyle{#2}\entrypositionstyle{\cvsep #1}%
+  \if\relax\detokenize{#3}\relax\else\entrylocationstyle{\cvsep #3}\fi
+  \hfill\entrydatestyle{#4}\par\nobreak
+  {\cvnoendbreak #5\par}%
+  \InsertMark{cventry}{}%
+}
+
+% Usage: \cved{<degree>}{<institution>}{<location>}{<date>}
+% One line per qualification
+\newcommand{\cved}[4]{%
+  \par\addvspace{1.2ex plus 0.4ex}%
+  \noindent\entrytitlestyle{#1}\entrypositionstyle{\cvsep #2}%
+  \if\relax\detokenize{#3}\relax\else\entrylocationstyle{\cvsep #3}\fi
+  \hfill\entrydatestyle{#4}\par
+}
+
+% Usage: \cvicon{<icon>}
+% An icon that is left out of text copied or extracted from the PDF
+\newcommand*{\cvicon}[1]{\BeginAccSupp{method=plain,ActualText={}}#1\EndAccSupp{}}
+
+% Small icon after a linked title, in the accent color, so readers can see
+% that the title opens the piece online
+\newcommand*{\cvlinkicon}{%
+  \hspace{0.5ex}%
+  {\fontsize{6.5pt}{1em}\selectfont\color{awesome}\cvicon{\faExternalLink*}}%
+}
+
+% Usage: \cvwork{<url>}{<title>}{<venue>}{<issue or date>}
+% One line per creative publication; the title (in quotation marks) links to
+% the piece online, and the venue is in italics
+\newcommand{\cvwork}[4]{%
+  \par\addvspace{1.2ex plus 0.4ex}%
+  \noindent\entrytitlestyle{\href{#1}{``#2''\cvlinkicon}}\entryvenuestyle{\cvsep #3}%
+  \hfill\entrydatestyle{#4}\par
+}
+
+% Bulleted description for \cventry (words are not hyphenated; lines still
+% break at hyphens)
+\newenvironment{cvitems}{%
+  \par\nobreak\vspace{0.6ex}%
+  \descriptionstyle\justifying\hyphenpenalty=10000
+  \begin{itemize}[leftmargin=2ex, label={\textbullet}, nosep, itemsep=3pt plus 1pt, beginpenalty=10000]%
+}{%
+  \end{itemize}%
+}
+
+% Usage: \begin{cvskills} \cvskill{<type>}{<skillset>} ... \end{cvskills}
+\newenvironment{cvskills}{%
+  \par\noindent
+  \tabularx{\linewidth}{@{}>{\raggedleft\arraybackslash}p{3.4cm}@{\hspace{1.5ex}}>{\raggedright\arraybackslash}X@{}}%
+}{%
+  \endtabularx\par
+}
+\newcommand*{\cvskill}[2]{\skilltypestyle{#1} & \skillsetstyle{#2} \\[1ex]}
+
+% Separator for small-caps lines (the centered dot has no small-caps shape)
+\newcommand*{\cvsep}{{\upshape\ \textperiodcentered\ }}
+
+% Usage: \doi{<doi>}
+\newcommand*{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Header & footer
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Prints "<title> · <organization> (continued)" when a page starts mid-entry.
+% The kernel stores the empty mark that closes an entry as \prg_do_nothing:,
+% not as an empty macro, so the test measures the mark's width instead (an
+% \ifx test against \empty would print a stray, untitled "(continued)").
+\newcommand*{\cvcontinued}{%
+  \sbox0{\TopMark{cventry}}%
+  \ifdim\wd0>0pt\footerstyle{\TopMark{cventry}\ (continued)}\fi
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\cvcontinued}
+\fancyfoot[L]{\footerstyle{Sonia Rego\cvsep Literary CV}}
+\fancyfoot[R]{\footerstyle{Page \thepage{} of \pageref*{LastPage}}}
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Header
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{center}
+  \headerfirstnamestyle{Sonia\ }\headerlastnamestyle{Rego} \\[1.5mm]
+  \headerpositionstyle{Literary CV\cvsep Nature Writing} \\[0.8mm]
+  \headeraddressstyle{Montreal, QC, Canada} \\[0.4mm]
+  \headersocialstyle{%
+    \cvicon{\faMobile*}~263-382-7234%
+    \quad\textbar\quad
+    \href{mailto:sonia1rego@yahoo.com}{\cvicon{\faEnvelope}~sonia1rego@yahoo.com}%
+    \quad\textbar\quad
+    \href{https://soniarego.github.io}{\cvicon{\faHome}~soniarego.github.io}%
+  }
+\end{center}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Publications: nature writing first (Sonia's own label for these five
+%     pieces in resume/writing.tex), newest issue first, the undated
+%     dgtrails.org piece last; then the co-authored research and commentary
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection{Publications}
+
+% The sources say nothing about the genre or subject of each piece, so none
+% is stated here.
+% CONFIRM: the sources give no publication years; add them if you know them
+% (e.g. {Issue 15, <year>}).
+\cvsubsection[Titles link to the published pieces]{Nature Writing}
+
+\cvwork
+  {https://wheretheleavesfall.com/stories/karl-and-nora}
+  {Karl and Nora}
+  {Where the Leaves Fall}
+  {Issue 15}
+
+% CONFIRM: linked from the magazine's pictures section; if it is mainly photographs, say photo essay
+\cvwork
+  {https://wheretheleavesfall.com/explore/pictures/saving-seed/}
+  {Saving Seed}
+  {Where the Leaves Fall}
+  {Issue 10}
+
+\cvwork
+  {https://wheretheleavesfall.com/stories/without-vultures}
+  {Without Vultures}
+  {Where the Leaves Fall}
+  {Issue 9}
+
+\cvwork
+  {https://wheretheleavesfall.com/stories/with-my-hands-in-the-soil}
+  {With My Hands in the Soil}
+  {Where the Leaves Fall}
+  {Issue 4}
+
+\cvwork
+  {https://dgtrails.org/southern-upland-way-the-preamble/}
+  {Southern Upland Way: The Preamble}
+  {dgtrails.org}
+  {}
+
+% Peer-reviewed papers, a book chapter and two commentary pieces (The BMJ
+% Opinion; Social Science & Medicine), newest first
+\cvsubsection[* Joint first authors]{Global Health Research \& Commentary}
+% Ragged right, as citations do not justify well
+\begin{cvitems}\RaggedRight
+  \item Gautham M, Miller R, \textbf{Rego S}, et al. ``Availability, prices and affordability of antibiotics stocked by informal providers in rural India: a cross-sectional survey.'' \textit{Antibiotics}. 2022;11(4):523. \doi{10.3390/antibiotics11040523}
+  \item Aftab W, Khan M, \textbf{Rego S}, et al. ``Variations in regulations to control standards for training and licensing of physicians: a multi-country comparison.'' \textit{Human Resources for Health}. 2021;19:91. \doi{10.1186/s12960-021-00629-5}
+  \item Khan MS*, \textbf{Rego S}*, Rajal JB, et al. ``Mitigating the impact of COVID-19 on tuberculosis and HIV services: a cross-sectional survey of 669 health professionals in 64 low and middle-income countries.'' \textit{PLoS ONE}. 2021;16(2):e0244936. \doi{10.1371/journal.pone.0244936}
+  \item Khan MS, Bory S, \textbf{Rego S}, et al. ``Is enhancing the professionalism of healthcare providers critical to tackling antimicrobial resistance in low- and middle-income countries?'' \textit{Human Resources for Health}. 2020;18:10. \doi{10.1186/s12960-020-0452-7}
+  % CONFIRM: the published author list (PubMed, PMID 31637030) starts
+  % "Suy S, Rego S"; listing Rego first relies on the joint first authorship
+  % marked in sustainability.tex. If the paper does not state it, use:
+  % Suy S, \textbf{Rego S}, Bory S, et al. (and no asterisks)
+  \item \textbf{Rego S}*, Suy S*, Bory S, et al. ``Invisible medicine sellers and their use of antibiotics: a qualitative study in Cambodia.'' \textit{BMJ Global Health}. 2019;4(5):e001787. \doi{10.1136/bmjgh-2019-001787}
+  \item Khan MS, \textbf{Rego S}, Wu S, et al. ``Health systems barriers to controlling infectious diseases in low and middle income Asian countries.'' In: Legido-Quigley H, Asgari-Jirhandeh N (eds). \textit{Resilient and People-Centred Health Systems: Progress, Challenges and Future Directions in Asia}.~2018.
+  \item Khan MS, \textbf{Rego S}, Spencer J. ``Prescription only access to antibiotics could exacerbate health inequalities in LMICs.'' \textit{The BMJ Opinion}. 2018.
+  \item Khan MS, \textbf{Rego S}. ``Patient-centredness versus achieving public health targets: a challenge for tuberculosis control.'' \textit{Social Science \& Medicine}. 2018;212:179--80.
+\end{cvitems}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Education (newest first; the undated certificate last)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection{Education}
+
+\cved
+  {Level 3 Environmental Conservation and Countryside Management}
+  {Capel Manor College}
+  {London, UK}
+  {2022}
+
+% CONFIRM: from a commented-out line in resume/education.tex
+\cved
+  {First Year Uzbek}
+  {Arizona State University, Critical Languages Institute}
+  {}
+  {2021}
+
+\cved
+  {Master of Public Health}
+  {Washington University in St.~Louis}
+  {St.~Louis, MO, USA}
+  {2014}
+
+\cved
+  {Bachelor of Arts in Psychology}
+  {University of Texas at Dallas}
+  {Dallas, TX, USA}
+  {2010}
+
+\cved
+  {Level 2 Certificate in Understanding Climate Change and Environmental Awareness}
+  {NCFE}
+  {}
+  {}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Awards & scholarships (same order as Education). Each award is shown
+%     with the course or degree it is listed with in the sources; they give
+%     no award dates, so the date column is left empty (the course and degree
+%     years are under Education).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection{Awards \& Scholarships}
+
+% CONFIRM: from a commented-out line in resume/education.tex
+\cved
+  {Melikian Center Award}
+  {Arizona State University, Critical Languages Institute}
+  {First Year Uzbek}
+  {}
+
+\cved
+  {Service Corps Alumni Award}
+  {Washington University in St.~Louis}
+  {Master of Public Health}
+  {}
+
+\cved
+  {Full Academic Award}
+  {University of Texas at Dallas}
+  {Bachelor of Arts in Psychology}
+  {}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Languages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection[2]{Languages}
+{\descriptionstyle English, French (B1), Kazakh (B2), Uzbek (B1)\par}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Literary community: PLACEHOLDER, not printed
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% UBC asks the literary CV to list "involvement in literary community"
+% (guidelines, p. 8). The source files record none, so this section is left
+% out rather than filled with work that is not literary. If you have any,
+% list it here (newest first, one line each) and uncomment the section.
+% It is the place for, e.g.: readings or open mics; writing groups or
+% writing workshops; creative writing courses or mentorships (these can go
+% under Education instead); editing, reading or volunteering for a literary
+% magazine, press or festival; residencies; literary prizes or shortlists
+% (these can go under Awards & Scholarships instead).
+% Health, conservation and growing work stays under Experience.
+% Layout (tested): the section starts at the top of page 2. One entry fits
+% as is. For two entries, also delete the NatureScot bullet under
+% Experience; for three, also the Healthwatch bullet; for four or five, also
+% the Other Employment group. Build twice and check the PDF is still 2 pages.
+%
+% \cvsection[3]{Literary Community}
+%
+% \cvshortentry
+%   {<Organization, magazine or event>}
+%   {<Role or activity>}
+%   {<City, or Online>}
+%   {<Year>}
+%   {}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Experience, grouped by theme (most recent end date first in each group)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection{Experience}
+
+\cvsubsection{Land, Growing \& Conservation}
+
+\cvshortentry
+  {Southern Upland Way Ranger Service}
+  {Volunteer Ranger}
+  {Galloway, UK}
+  {Aug 2022 -- Dec 2024}
+  {
+    \begin{cvitems}
+      \item Performed weekly trail maintenance on the Southern Upland Way: cutting back overgrowth, signposting and drainage projects.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {NatureScot (Scottish Government)}
+  {Licensing Support Officer}
+  {Scotland, UK}
+  {Jul 2023 -- Oct 2024}
+  {
+    \begin{cvitems}
+      \item Reviewed wildlife licence applications as part of the Wildlife Management Team and liaised with applicants and service users.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {OmVed Gardens}
+  {Seed Saving Network and Education Programme Manager}
+  {London, UK}
+  {Feb 2020 -- Sep 2023}
+  {
+    \begin{cvitems}
+      \item Managed two programs in parallel: the Seed Saving Network, a UK-wide network of 300+ growers saving open-pollinated seed, and the OmVed Education Programme, developing outdoor-education workshops for urban public schools.
+      \item Worked in the kitchen garden, growing food, crops and edible flowers, and saving seed.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {Lee Valley Regional Park}
+  {Volunteer Ranger}
+  {London, UK}
+  {Feb 2022 -- May 2022}
+  {
+    \begin{cvitems}
+      \item Worked with the ranger service to remove invasive plants, monitor wildlife and conduct water-quality tests.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {Living Under One Sun}
+  {Assistant Food Grower}
+  {London, UK}
+  {Mar 2017 -- Oct 2017}
+  {
+    \begin{cvitems}
+      \item Cultivated a community growing site, growing vegetables, fruit and flowers for local sale from seed to harvest.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {OrganicLea}
+  {Volunteer Food Grower}
+  {London, UK}
+  {Jan 2017 -- Aug 2017}
+  {
+    \begin{cvitems}
+      \item Volunteered at a 12-acre workers' cooperative farm and completed a Level 1 Award in Work Based Horticulture.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {EarthDance Farms}
+  {Volunteer Food Grower}
+  {St.~Louis, MO, USA}
+  {2013 -- 2015}
+  {
+    \begin{cvitems}
+      \item Volunteered on an urban organic farm, taking part in growing from seed to harvest, and worked on a native fruit-tree planting project.
+    \end{cvitems}
+  }
+
+\cvsubsection{Research \& Communication}
+
+% Location left out so the line fits: London is in the institution's name
+\cvshortentry
+  {London School of Hygiene \& Tropical Medicine}
+  {Global Health and Development Research Fellow}
+  {}
+  {Mar 2018 -- Aug 2021}
+  {
+    \begin{cvitems}
+      \item Researched antimicrobial resistance and the informal health sector in low- and middle-income countries for peer-reviewed papers, a book chapter and policy commentary, co-authoring within large international teams.
+      \item Managed fieldwork for a two-year study in Cambodia, helped build a network of researchers across Asia and Africa, and delivered training in qualitative research methods.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {Healthwatch City of London}
+  {Health Communications Coordinator}
+  {London, UK}
+  {Aug 2017 -- Mar 2018}
+  {
+    \begin{cvitems}
+      \item Collected, analyzed and summarized public consultations and reports on local health and care services; managed social media.
+    \end{cvitems}
+  }
+
+% Combines two research assistant roles at Washington University in St. Louis:
+% School of Medicine, Division of Public Health Sciences (May 2013 -- Oct 2013)
+% and George Warren Brown School of Social Work (Oct 2013 -- Aug 2014).
+% Its bullet is left out to keep the focus on writing-related work (and to
+% leave room on page 2); to restore it, replace the empty {} below with:
+%   {\begin{cvitems}
+%      \item Supported a randomized controlled trial of improved cookstoves in rural India and a study of racial health disparities in St.~Louis.
+%    \end{cvitems}}
+\cvshortentry
+  {Washington University in St.~Louis}
+  {Research Assistant}
+  {St.~Louis, MO, USA}
+  {May 2013 -- Aug 2014}
+  {}
+
+\cvsubsection{Teaching \& Community Work}
+
+\cvshortentry
+  {Ghana Health and Education Initiative}
+  {Health Program Coordinator}
+  {Humjibre, Ghana}
+  {Mar 2016 -- Aug 2016}
+  {
+    \begin{cvitems}
+      \item Coordinated all health programs for a community-based organization, working with local staff and community partners.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {International Institute of St.~Louis}
+  {Refugee Coordinator}
+  {St.~Louis, MO, USA}
+  {Aug 2014 -- May 2015}
+  {
+    \begin{cvitems}
+      \item Helped refugee clients establish primary care providers and coordinated immunizations for adults and children.
+    \end{cvitems}
+  }
+
+\cvshortentry
+  {United States Peace Corps}
+  {Peace Corps Education Volunteer}
+  {Kazakhstan}
+  {Aug 2010 -- Nov 2011}
+  {
+    \begin{cvitems}
+      \item Planned and team-taught English classes with Kazakhstani colleagues for grades 5--11, and a weekly English course for adults.
+    \end{cvitems}
+  }
+
+\cvsubsection{Other Employment}
+
+\cvshortentry
+  {West Island Cats and Dogs}
+  {Behavioural Dog Walker}
+  {Montreal, QC, Canada}
+  {May 2025 -- Present}
+  {}
+
+\end{document}
