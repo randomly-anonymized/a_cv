@@ -20,13 +20,15 @@
 % Section order is writer-first: publications (nature writing first), then
 % education, awards & scholarships and languages on page 1; experience,
 % grouped by theme, on page 2. A commented-out placeholder for literary
-% community involvement sits after the awards, where UBC's list puts it.
+% community involvement sits just before Experience, keeping UBC's order.
 %
 % Build:  pdflatex -jobname=rego_sonia_cv writing.tex
 %   Run it twice (for the "Page x of y" footer). It writes rego_sonia_cv.pdf,
-%   the file name UBC's naming rule asks for.
+%   the file name UBC's naming rule asks for. An editor or Overleaf names the
+%   PDF writing.pdf (or output.pdf): rename it before uploading.
 %
-% Every fact comes from sustainability.tex or resume/*.tex. EarthDance Farms
+% Every fact comes from sustainability.tex or resume/*.tex, except the volume
+% and issue of the Antibiotics paper, read from its DOI. EarthDance Farms
 % (resume/growing_experience.tex) and the OmVed kitchen-garden line
 % (resume/employment.tex) are live lines that sustainability.tex had dropped.
 % Lines marked "% CONFIRM" need a check by Sonia before submitting.
@@ -69,7 +71,9 @@
 \hypersetup{
   pdftitle={Sonia Rego - Literary CV},
   pdfauthor={Sonia Rego},
-  pdfsubject={Application to the UBC M.F.A. in Creative Writing (Distance Education)}
+  pdfsubject={Application to the UBC M.F.A. in Creative Writing (Distance Education)},
+  pdflang={en-CA},
+  pdfpagemode=UseNone  % no bookmarks, so open without the bookmarks pane
 }
 
 \setlength{\parindent}{0pt}
@@ -189,12 +193,15 @@
   \hfill\entrydatestyle{#4}\par
 }
 
+% Usage: \cvicon{<icon>}
+% An icon that is left out of text copied or extracted from the PDF
+\newcommand*{\cvicon}[1]{\BeginAccSupp{method=plain,ActualText={}}#1\EndAccSupp{}}
+
 % Small icon after a linked title, in the accent color, so readers can see
-% that the title opens the piece online; it is left out of copied text
+% that the title opens the piece online
 \newcommand*{\cvlinkicon}{%
   \hspace{0.5ex}%
-  {\fontsize{6.5pt}{1em}\selectfont\color{awesome}%
-   \BeginAccSupp{method=plain,ActualText={}}\faExternalLink*\EndAccSupp{}}%
+  {\fontsize{6.5pt}{1em}\selectfont\color{awesome}\cvicon{\faExternalLink*}}%
 }
 
 % Usage: \cvwork{<url>}{<title>}{<venue>}{<issue or date>}
@@ -262,11 +269,11 @@
   \headerpositionstyle{Literary CV\cvsep Nature Writing} \\[0.8mm]
   \headeraddressstyle{Montreal, QC, Canada} \\[0.4mm]
   \headersocialstyle{%
-    \faMobile*~263-382-7234%
+    \cvicon{\faMobile*}~263-382-7234%
     \quad\textbar\quad
-    \href{mailto:sonia1rego@yahoo.com}{\faEnvelope~sonia1rego@yahoo.com}%
+    \href{mailto:sonia1rego@yahoo.com}{\cvicon{\faEnvelope}~sonia1rego@yahoo.com}%
     \quad\textbar\quad
-    \href{https://soniarego.github.io}{\faHome~soniarego.github.io}%
+    \href{https://soniarego.github.io}{\cvicon{\faHome}~soniarego.github.io}%
   }
 \end{center}
 
@@ -320,10 +327,14 @@
 \cvsubsection[* Joint first authors]{Global Health Research \& Commentary}
 % Ragged right, as citations do not justify well
 \begin{cvitems}\RaggedRight
-  \item Gautham M, Miller R, \textbf{Rego S}, et al. ``Availability, prices and affordability of antibiotics stocked by informal providers in rural India: a cross-sectional survey.'' \textit{Antibiotics}. 2022. \doi{10.3390/antibiotics11040523}
+  \item Gautham M, Miller R, \textbf{Rego S}, et al. ``Availability, prices and affordability of antibiotics stocked by informal providers in rural India: a cross-sectional survey.'' \textit{Antibiotics}. 2022;11(4):523. \doi{10.3390/antibiotics11040523}
   \item Aftab W, Khan M, \textbf{Rego S}, et al. ``Variations in regulations to control standards for training and licensing of physicians: a multi-country comparison.'' \textit{Human Resources for Health}. 2021;19:91. \doi{10.1186/s12960-021-00629-5}
   \item Khan MS*, \textbf{Rego S}*, Rajal JB, et al. ``Mitigating the impact of COVID-19 on tuberculosis and HIV services: a cross-sectional survey of 669 health professionals in 64 low and middle-income countries.'' \textit{PLoS ONE}. 2021;16(2):e0244936. \doi{10.1371/journal.pone.0244936}
   \item Khan MS, Bory S, \textbf{Rego S}, et al. ``Is enhancing the professionalism of healthcare providers critical to tackling antimicrobial resistance in low- and middle-income countries?'' \textit{Human Resources for Health}. 2020;18:10. \doi{10.1186/s12960-020-0452-7}
+  % CONFIRM: the published author list (PubMed, PMID 31637030) starts
+  % "Suy S, Rego S"; listing Rego first relies on the joint first authorship
+  % marked in sustainability.tex. If the paper does not state it, use:
+  % Suy S, \textbf{Rego S}, Bory S, et al. (and no asterisks)
   \item \textbf{Rego S}*, Suy S*, Bory S, et al. ``Invisible medicine sellers and their use of antibiotics: a qualitative study in Cambodia.'' \textit{BMJ Global Health}. 2019;4(5):e001787. \doi{10.1136/bmjgh-2019-001787}
   \item Khan MS, \textbf{Rego S}, Wu S, et al. ``Health systems barriers to controlling infectious diseases in low and middle income Asian countries.'' In: Legido-Quigley H, Asgari-Jirhandeh N (eds). \textit{Resilient and People-Centred Health Systems: Progress, Challenges and Future Directions in Asia}.~2018.
   \item Khan MS, \textbf{Rego S}, Spencer J. ``Prescription only access to antibiotics could exacerbate health inequalities in LMICs.'' \textit{The BMJ Opinion}. 2018.
@@ -356,7 +367,7 @@
   {2014}
 
 \cved
-  {B.A. Psychology}
+  {Bachelor of Arts in Psychology}
   {University of Texas at Dallas}
   {Dallas, TX, USA}
   {2010}
@@ -392,8 +403,15 @@
 \cved
   {Full Academic Award}
   {University of Texas at Dallas}
-  {B.A. Psychology}
+  {Bachelor of Arts in Psychology}
   {}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     Languages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cvsection[2]{Languages}
+{\descriptionstyle English, French (B1), Kazakh (B2), Uzbek (B1)\par}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -408,10 +426,13 @@
 % under Education instead); editing, reading or volunteering for a literary
 % magazine, press or festival; residencies; literary prizes or shortlists
 % (these can go under Awards & Scholarships instead).
-% Health, conservation and growing work stays under Experience. If the new
-% section makes the CV run past two pages, shorten a bullet under Experience.
+% Health, conservation and growing work stays under Experience.
+% Layout (tested): the section starts at the top of page 2. One entry fits
+% as is. For two entries, also delete the NatureScot bullet under
+% Experience; for three, also the Healthwatch bullet; for four or five, also
+% the Other Employment group. Build twice and check the PDF is still 2 pages.
 %
-% \cvsection{Literary Community}
+% \cvsection[3]{Literary Community}
 %
 % \cvshortentry
 %   {<Organization, magazine or event>}
@@ -419,13 +440,6 @@
 %   {<City, or Online>}
 %   {<Year>}
 %   {}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     Languages
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\cvsection[2]{Languages}
-{\descriptionstyle English, French (B1), Kazakh (B2), Uzbek (B1)\par}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -453,7 +467,7 @@
   {Jul 2023 -- Oct 2024}
   {
     \begin{cvitems}
-      \item Reviewed wildlife licence applications for the Wildlife Management Team and liaised with applicants and service users.
+      \item Reviewed wildlife licence applications as part of the Wildlife Management Team and liaised with applicants and service users.
     \end{cvitems}
   }
 
@@ -465,7 +479,7 @@
   {
     \begin{cvitems}
       \item Managed two programs in parallel: the Seed Saving Network, a UK-wide network of 300+ growers saving open-pollinated seed, and the OmVed Education Programme, developing outdoor-education workshops for urban public schools.
-      \item Grew food, crops and edible flowers and saved seed in the kitchen garden.
+      \item Worked in the kitchen garden, growing food, crops and edible flowers, and saving seed.
     \end{cvitems}
   }
 
@@ -509,11 +523,11 @@
   {2013 -- 2015}
   {
     \begin{cvitems}
-      \item Volunteered on an urban organic farm, growing from seed to harvest, and worked on a native fruit-tree planting project.
+      \item Volunteered on an urban organic farm, taking part in growing from seed to harvest, and worked on a native fruit-tree planting project.
     \end{cvitems}
   }
 
-\cvsubsection{Research, Writing \& Communication}
+\cvsubsection{Research \& Communication}
 
 % Location left out so the line fits: London is in the institution's name
 \cvshortentry
@@ -524,7 +538,7 @@
   {
     \begin{cvitems}
       \item Researched antimicrobial resistance and the informal health sector in low- and middle-income countries for peer-reviewed papers, a book chapter and policy commentary, co-authoring within large international teams.
-      \item Managed fieldwork for a two-year study in Cambodia, helped build a network of researchers across Asia and Africa and delivered training in qualitative research methods.
+      \item Managed fieldwork for a two-year study in Cambodia, helped build a network of researchers across Asia and Africa, and delivered training in qualitative research methods.
     \end{cvitems}
   }
 
@@ -541,17 +555,18 @@
 
 % Combines two research assistant roles at Washington University in St. Louis:
 % School of Medicine, Division of Public Health Sciences (May 2013 -- Oct 2013)
-% and George Warren Brown School of Social Work (Oct 2013 -- Aug 2014)
+% and George Warren Brown School of Social Work (Oct 2013 -- Aug 2014).
+% Its bullet is left out to keep the focus on writing-related work (and to
+% leave room on page 2); to restore it, replace the empty {} below with:
+%   {\begin{cvitems}
+%      \item Supported a randomized controlled trial of improved cookstoves in rural India and a study of racial health disparities in St.~Louis.
+%    \end{cvitems}}
 \cvshortentry
   {Washington University in St.~Louis}
   {Research Assistant}
   {St.~Louis, MO, USA}
   {May 2013 -- Aug 2014}
-  {
-    \begin{cvitems}
-      \item Supported a randomized controlled trial of improved cookstoves in rural India and a study of racial health disparities in St.~Louis.
-    \end{cvitems}
-  }
+  {}
 
 \cvsubsection{Teaching \& Community Work}
 
